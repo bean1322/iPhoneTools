@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A Place for All My Books – Score Card</title>
+<style>
+:root{--bg:#f6f1e7;--card:#fffdf8;--ink:#2b2a26;--mute:#7b756a;--line:#e5dccb;--accent:#9a4f2c;--accent2:#e8d5c0;--good:#3d7a4a;--bad:#a8402f;--shadow:0 2px 10px rgba(60,40,10,.08);
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1c1a17;--card:#26231f;--ink:#f1ebe0;--mute:#a09886;--line:#3a352d;--accent:#e0925f;--accent2:#3a2d22;--good:#7fc78d;--bad:#e8806e;--shadow:none;color-scheme:dark}}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,"Iowan Old Style",serif;line-height:1.4}
+.wrap{max-width:560px;margin:0 auto;padding:16px 16px 48px}
+.top{display:flex;justify-content:space-between;align-items:center;font:600 13px/1 system-ui,sans-serif;color:var(--mute);letter-spacing:.04em}
+.top b{color:var(--accent)}
+.eyebrow{font:600 12px system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:22px 0 4px}
+h1{font-size:32px;line-height:1.1;margin:0 0 4px}
+.sub{color:var(--mute);margin:0 0 16px;font-size:15px}
+.seg{display:flex;background:var(--accent2);border-radius:12px;padding:3px;margin-bottom:12px;font-family:system-ui,sans-serif}
+.seg button{flex:1;border:0;background:none;color:var(--ink);padding:9px 6px;border-radius:9px;font:600 14px system-ui,sans-serif;cursor:pointer}
+.seg button.on{background:var(--card);color:var(--accent);box-shadow:var(--shadow)}
+.hero{background:var(--accent);color:#fff;border-radius:18px;padding:18px;margin:6px 0 16px;text-align:center;box-shadow:var(--shadow)}
+.hero small{display:block;font:600 12px system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;opacity:.85}
+.hero .n{font-size:60px;font-weight:700;line-height:1.05}
+.vs{display:flex;gap:10px}
+.vs>div{flex:1}
+.verdict{margin-top:8px;font:700 16px system-ui,sans-serif;background:rgba(255,255,255,.18);border-radius:10px;padding:8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:6px 16px 12px;margin-bottom:14px;box-shadow:var(--shadow)}
+.card h2{font-size:18px;margin:12px 0 2px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.card h2 span{font:700 18px system-ui,sans-serif;color:var(--accent)}
+.name{width:100%;border:0;border-bottom:1px dashed var(--line);background:none;color:var(--ink);font:700 18px Georgia,serif;padding:10px 0 6px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.row:last-of-type{border-bottom:0}
+.lab{flex:1;min-width:0}
+.lab b{display:block;font-size:15px}
+.lab i{display:block;font-style:normal;color:var(--mute);font-size:12.5px}
+.step{display:flex;align-items:center;gap:6px;font-family:system-ui,sans-serif}
+.step button{width:34px;height:34px;border-radius:10px;border:1px solid var(--line);background:var(--accent2);color:var(--ink);font-size:20px;line-height:1;cursor:pointer}
+.step input{width:54px;height:34px;text-align:center;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:600 16px system-ui,sans-serif;-moz-appearance:textfield}
+.step input::-webkit-outer-spin-button,.step input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.pts{min-width:38px;text-align:right;font:700 14px system-ui,sans-serif;color:var(--good)}
+.tot{display:flex;justify-content:space-between;font:700 16px system-ui,sans-serif;padding-top:10px;border-top:2px solid var(--line);margin-top:4px}
+.rank{margin:0 0 14px;padding:0;list-style:none}
+.rank li{display:flex;justify-content:space-between;padding:8px 14px;background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:6px;font-family:system-ui,sans-serif}
+.rank li:first-child{border-color:var(--accent);font-weight:700}
+.note{color:var(--mute);font-size:13px;margin:6px 2px}
+.clear{display:block;width:100%;padding:13px;border-radius:12px;border:1px solid var(--bad);background:none;color:var(--bad);font:600 15px system-ui,sans-serif;cursor:pointer;margin-top:10px}
+.clear.sure{background:var(--bad);color:#fff}
+.rules{font-size:13px;color:var(--mute);margin-top:16px}
+.rules summary{cursor:pointer;font:600 14px system-ui,sans-serif;color:var(--ink)}
+.rules ul{padding-left:18px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><span>Little <b>✳</b> Web Tools</span><span>Shelf → Summit</span></div>
+  <div class="eyebrow">Tidy · Admire · Rest</div>
+  <h1>A Place for All My Books</h1>
+  <p class="sub">Score card for 1–4 players, with Penelope for solo</p>
+  <div class="seg" id="mode"><button data-m="solo">Solo vs Penelope</button><button data-m="multi">2–4 Players</button></div>
+  <div class="seg" id="cnt" style="display:none"><button data-n="2">2</button><button data-n="3">3</button><button data-n="4">4</button></div>
+  <div id="hero"></div>
+  <div id="app"></div>
+  <ul class="rank" id="rank"></ul>
+  <button class="clear" id="clear">Clear scores</button>
+  <p class="note">Totals update as you type, and your entries are saved in this browser. Made for the game table.</p>
+  <details class="rules"><summary>Scoring reference</summary>
+    <ul>
+      <li>1 VP per Book tile in your Apartment (including Backpack).</li>
+      <li>2 VP per Accomplished Little Project in your scoring pile.</li>
+      <li>VP listed on your Other Neat Stuff cards.</li>
+      <li>VP from completed Major Accomplishments.</li>
+      <li>1 VP per 4 remaining Social Battery (rounded down).</li>
+      <li>Tie: most Books wins; otherwise the victory is shared.</li>
+      <li>Penelope: 1 VP per Book, 2 VP per Little Project, printed VP on Other Neat Stuff cards, and a flat 3 VP for each “?” card. She ignores card text and Major Accomplishments, and gets no Social Battery points.</li>
+      <li>Solo: you only win with more VP than Penelope.</li>
+    </ul></details>
+</div>
+<script>
+(function(){
+var KEY='apfamb-score-v1';
+var blankP=function(i){return {name:'Player '+(i+1),books:0,lp:0,neat:0,major:0,bat:0}};
+var S={mode:'solo',n:2,players:[0,1,2,3].map(blankP),pen:{books:0,lp:0,neat:0,q:0}};
+try{var raw=localStorage.getItem(KEY);if(raw){var o=JSON.parse(raw);if(o&&o.players&&o.pen)S=o}}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+var $=function(id){return document.getElementById(id)};
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function pScore(p){return p.books+2*p.lp+p.neat+p.major+Math.floor(Math.max(0,p.bat)/4)}
+function penScore(p){return p.books+2*p.lp+p.neat+3*p.q}
+var P_ROWS=[
+['books','Books','Tiles in Apartment + Backpack','1 VP each',function(v){return v}],
+['lp','Little Projects','Accomplished, in scoring pile','2 VP each',function(v){return 2*v}],
+['neat','Other Neat Stuff','Sum of VP on your cards','as listed',function(v){return v}],
+['major','Major Accomplishments','VP from completed ones','as listed',function(v){return v}],
+['bat','Social Battery','Remaining battery','1 VP per 4',function(v){return Math.floor(Math.max(0,v)/4)}]];
+var PEN_ROWS=[
+['books','Books','In Penelope’s scoring pile','1 VP each',function(v){return v}],
+['lp','Little Projects','Collected by Penelope','2 VP each',function(v){return 2*v}],
+['neat','Other Neat Stuff','Sum of printed VP (cards with a number)','as listed',function(v){return v}],
+['q','“?” Neat Stuff cards','Count of cards showing “?”','3 VP each',function(v){return 3*v}]];
+function rowHtml(who,key,lab,hint,rate,val){
+ return '<div class="row"><div class="lab"><b>'+lab+'</b><i>'+hint+' · '+rate+'</i></div>'+
+ '<div class="step"><button type="button" data-w="'+who+'" data-k="'+key+'" data-d="-1" aria-label="minus">−</button>'+
+ '<input type="number" inputmode="numeric" data-w="'+who+'" data-k="'+key+'" value="'+val+'">'+
+ '<button type="button" data-w="'+who+'" data-k="'+key+'" data-d="1" aria-label="plus">+</button></div>'+
+ '<div class="pts" id="pt-'+who+'-'+key+'"></div></div>';
+}
+function card(who,title,rows,obj,isPen){
+ var h='<div class="card">';
+ if(isPen) h+='<h2>'+title+'<span id="tot-'+who+'"></span></h2>';
+ else h+='<input class="name" data-name="'+who+'" value="'+esc(obj.name)+'" aria-label="Player name">';
+ rows.forEach(function(r){h+=rowHtml(who,r[0],r[1],r[2],r[3],obj[r[0]])});
+ h+='<div class="tot"><span>Total</span><span id="'+(isPen?'':'tt-')+'tot2-'+who+'">0</span></div></div>';
+ return h;
+}
+function build(){
+ var seg=$('mode').children;
+ for(var i=0;i<seg.length;i++)seg[i].classList.toggle('on',seg[i].dataset.m===S.mode);
+ $('cnt').style.display=S.mode==='multi'?'flex':'none';
+ var c=$('cnt').children;for(i=0;i<c.length;i++)c[i].classList.toggle('on',+c[i].dataset.n===S.n);
+ var h='';
+ if(S.mode==='solo'){
+  h+=card('p0','',P_ROWS,S.players[0],false);
+  h+=card('pen','Penelope Eveready',PEN_ROWS,S.pen,true);
+ }else{
+  for(i=0;i<S.n;i++)h+=card('p'+i,'',P_ROWS,S.players[i],false);
+ }
+ $('app').innerHTML=h;
+ calc();
+}
+function calc(){
+ var i,sc=[];
+ var count=S.mode==='solo'?1:S.n;
+ for(i=0;i<count;i++){
+  var p=S.players[i];
+  P_ROWS.forEach(function(r){var e=$('pt-p'+i+'-'+r[0]);if(e)e.textContent='+'+r[4](p[r[0]])});
+  var t=pScore(p);sc.push({name:p.name||('Player '+(i+1)),vp:t,books:p.books});
+  var e2=$('tt-tot2-p'+i);if(e2)e2.textContent=t;
+ }
+ var hero=$('hero'),rk=$('rank');
+ if(S.mode==='solo'){
+  PEN_ROWS.forEach(function(r){var e=$('pt-pen-'+r[0]);if(e)e.textContent='+'+r[4](S.pen[r[0]])});
+  var ps=penScore(S.pen),me=sc[0].vp;
+  $('tot2-pen').textContent=ps;$('tot-pen').textContent=ps+' VP';
+  var v=me>ps?'🎉 You win by '+(me-ps)+' VP':(me===ps?'Tied — Penelope wins (you need more VP)':'Penelope wins by '+(ps-me)+' VP');
+  hero.innerHTML='<div class="hero"><div class="vs"><div><small>'+esc(sc[0].name)+'</small><div class="n">'+me+'</div></div><div><small>Penelope</small><div class="n">'+ps+'</div></div></div><div class="verdict">'+v+'</div></div>';
+  rk.innerHTML='';
+ }else{
+  var order=sc.map(function(s,i){return {i:i,name:s.name,vp:s.vp,books:s.books}}).sort(function(a,b){return b.vp-a.vp||b.books-a.books});
+  var top=order[0],tie=order.filter(function(o){return o.vp===top.vp&&o.books===top.books});
+  var msg=tie.length>1?'Shared victory: '+tie.map(function(o){return esc(o.name)}).join(' & '):esc(top.name)+' leads';
+  hero.innerHTML='<div class="hero"><small>Leading score</small><div class="n">'+top.vp+'</div><div class="verdict">'+msg+'</div></div>';
+  rk.innerHTML=order.map(function(o,k){return '<li><span>'+(k+1)+'. '+esc(o.name)+'</span><span>'+o.vp+' VP · '+o.books+' books</span></li>'}).join('');
+ }
+}
+function setVal(who,key,val){
+ var o=who==='pen'?S.pen:S.players[+who.slice(1)];
+ val=parseInt(val,10);if(isNaN(val))val=0;
+ if(key!=='neat'&&key!=='major'&&val<0)val=0;
+ o[key]=val;save();calc();return val;
+}
+document.addEventListener('click',function(e){
+ var t=e.target;
+ if(t.dataset.m){S.mode=t.dataset.m;save();build();return}
+ if(t.dataset.n){S.n=+t.dataset.n;save();build();return}
+ if(t.dataset.d){
+  var who=t.dataset.w,key=t.dataset.k;
+  var o=who==='pen'?S.pen:S.players[+who.slice(1)];
+  var nv=setVal(who,key,o[key]+ +t.dataset.d);
+  var inp=document.querySelector('input[data-w="'+who+'"][data-k="'+key+'"]');if(inp)inp.value=nv;
+ }
+});
+document.addEventListener('input',function(e){
+ var t=e.target;
+ if(t.dataset.name){S.players[+t.dataset.name.slice(1)].name=t.value;save();calc();return}
+ if(t.dataset.k&&t.tagName==='INPUT'){setVal(t.dataset.w,t.dataset.k,t.value)}
+});
+document.addEventListener('change',function(e){
+ var t=e.target;
+ if(t.dataset.k&&t.tagName==='INPUT'){t.value=setVal(t.dataset.w,t.dataset.k,t.value)}
+});
+var armed=false,timer;
+$('clear').addEventListener('click',function(){
+ var b=$('clear');
+ if(!armed){armed=true;b.textContent='Tap again to confirm';b.classList.add('sure');
+  timer=setTimeout(function(){armed=false;b.textContent='Clear scores';b.classList.remove('sure')},3500);return}
+ clearTimeout(timer);armed=false;b.textContent='Clear scores';b.classList.remove('sure');
+ var m=S.mode,n=S.n;
+ S={mode:m,n:n,players:[0,1,2,3].map(blankP),pen:{books:0,lp:0,neat:0,q:0}};
+ save();build();
+});
+build();
+})();
+</script>
+</body>
+</html>

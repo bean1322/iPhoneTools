@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Game Roulette — Random Board Game Generator</title>
+<style>
+:root{--bg:#17120e;--card:#241c15;--ink:#f6ecdc;--muted:#a8977f;--accent:#ff6b35;--accent2:#ffc857;--line:#3a2e22}
+*{box-sizing:border-box}
+html,body{margin:0}
+select,input{color-scheme:dark}
+body{background:radial-gradient(1200px 600px at 50% -10%,#3a2616 0%,var(--bg) 60%) fixed;color:var(--ink);font-family:"Avenir Next","Trebuchet MS",system-ui,sans-serif;min-height:100vh;padding:max(24px,env(safe-area-inset-top)) 18px max(32px,env(safe-area-inset-bottom))}
+.wrap{max-width:720px;margin:0 auto}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{font-family:Georgia,serif;font-weight:900;letter-spacing:.14em;font-size:15px}
+.logo b{color:var(--accent)}
+a{color:var(--accent2)}
+.pill{font-size:12px;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;border:1px solid var(--line);padding:7px 12px;border-radius:99px;color:var(--ink)}
+h1{font-family:Georgia,serif;font-size:clamp(34px,8vw,58px);line-height:1.02;margin:34px 0 10px}
+h1 em{color:var(--accent)}
+.sub{color:var(--muted);margin:0 0 22px;max-width:520px;line-height:1.5}
+.status{font-size:13px;color:var(--muted);margin-bottom:18px;min-height:18px}
+.status.err{color:#ff9b7a}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}
+.filters label{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);display:flex;flex-direction:column;gap:5px}
+select,input[type=text]{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:9px 10px;font:inherit;font-size:14px;min-width:120px}
+.check{flex-direction:row!important;align-items:center;gap:8px!important;align-self:flex-end;padding-bottom:9px}
+.stage{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.4)}
+.cover{aspect-ratio:16/10;background:#120d09 center/contain no-repeat;display:flex;align-items:center;justify-content:center}
+.cover .die{font-size:86px}
+.cover.spinning .die{animation:roll .5s linear infinite}
+@keyframes roll{to{transform:rotate(360deg)}}
+.info{padding:30px 26px}
+.kicker{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+.title{font-family:Georgia,serif;font-size:clamp(30px,7vw,46px);margin:8px 0 18px;line-height:1.1;min-height:1.1em}
+.stats{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.stat{border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:13px}
+.stat small{display:block;color:var(--muted);font-size:10px;letter-spacing:.1em;text-transform:uppercase}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+button{font:inherit;cursor:pointer;border-radius:99px;padding:13px 22px;border:0;font-weight:700}
+.go{background:var(--accent);color:#1b0e06;font-size:16px}
+.go:disabled{opacity:.4;cursor:default}
+.alt{color:var(--ink);border:1px solid var(--line);text-decoration:none;display:inline-block;padding:12px 20px;border-radius:99px;font-weight:700}
+details{margin-top:26px;border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:14px;line-height:1.5}
+summary{cursor:pointer;color:var(--ink)}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.row input{flex:1;min-width:220px}
+details button{padding:9px 16px;font-size:13px;background:var(--card);color:var(--ink);border:1px solid var(--line)}
+footer{margin-top:30px;color:var(--muted);font-size:12px;text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo">GAME<b>✳</b>ROULETTE</div>
+  </header>
+
+  <h1>Let the shelf <em>choose</em> tonight.</h1>
+  <p class="sub">One spin, one game from your collection.</p>
+  <div class="status" id="status">Loading your collection…</div>
+
+  <div class="filters">
+    <label>Players <select id="fPlayers"><option value="">Any</option><option value="1">1 player</option><option value="2">2 players</option><option value="3">3 players</option><option value="4">4 players</option><option value="5">5 players</option><option value="6">6 players</option><option value="7">7 players</option><option value="8">8 players</option></select></label>
+    <label>Max time
+      <select id="fTime"><option value="">Any</option><option value="30">30 min</option><option value="60">60 min</option><option value="90">90 min</option><option value="120">2 hrs</option></select>
+    </label>
+  </div>
+
+  <div class="status" id="match"></div>
+
+  <div class="stage">
+    <div class="info">
+      <div class="kicker" id="kicker">Your next game</div>
+      <div class="title" id="title">Ready when you are.</div>
+      <div class="stats" id="stats"></div>
+      <div class="btns">
+        <button class="go" id="spin" disabled>Spin ↻</button>
+        <a class="alt" id="open" href="#" target="_blank" rel="noopener" style="display:none">Open on BGG ↗</a>
+      </div>
+    </div>
+  </div>
+
+
+  <footer>Made for game nights at home.</footer>
+</div>
+
+<script>
+(function(){
+  const SHEET_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQ9uGfPseFR2sDs0B45T-qpjr_Px6MhI_38D4KRkkunZBo3ny8MCXSrokSBhT9siDv-vBMgFtZFE84f/pub?output=csv";
+
+  const FALLBACK = [{"name": "Ark Nova", "minP": 1, "maxP": 4, "time": 150, "year": "2021", "img": "", "id": "", "mine": null, "avg": null, "plays": 0}, {"name": "Cascadia", "minP": 1, "maxP": 4, "time": 45, "year": "2021", "img": "", "id": "", "mine": null, "avg": null, "plays": 0}, {"name": "Critter Kitchen", "minP": 1, "maxP": 5, "time": 60, "year": "2025", "img": "", "id": "", "mine": null, "avg": null, "plays": 0}, {"name": "Dice Throne: Season Two – Cursed Pirate v. Artificer", "minP": 1, "maxP": 2, "time": 40, "year": "2018", "img": "", "id": "", "mine": null, "avg": null, "plays": 0}, {"name": "Finspan", "minP": 1, "maxP": 5, "time": 60, "year": "2025", "img": "", "id": "", "mine": null, "avg": null, "plays": 0}, {"name": "Flamecraft", "minP": 1, "maxP": 5, "time": 60, "year": "2022", "img": "", "id": "", "mine": null, "avg": null, "plays": 0}, {"name": "A Gentle Rain", "minP": 1, "maxP": 1, "time": 15, "year": "2021", "img": "", "id": "", "mine": null, "avg": null, "plays": 0}, {"name": "Harvest", "minP": 1, "maxP": 4, "time": 60, "year": "2024", "img": "", "id": "", "mine": null, "avg": null, "plays": 0}, {"name": "Let's Go! To Japan", "minP": 1, "maxP": 4, "time": 60, "year": "2024", "img": "", "id": "", "mine": null, "avg": null, "plays": 0}, {"name": "Marvel Champions: The Card Game", "minP": 1, "maxP": 4, "time": 90, "year": "2019", "img": "", "id": "", "mine": null, "avg": null, "plays": 0}, {"name": "Parks (Second Edition)", "minP": 1, "maxP": 5, "time": 60, "year": "2025", "img": "", "id": "", "mine": null, "avg": null, "plays": 0}, {"name": "Parks Europe", "minP": 1, "maxP": 5, "time": 70, "year": "2026", "img": "", "id": "", "mine": null, "avg": null, "plays": 0}, {"name": "A Place for All My Books", "minP": 1, "maxP": 4, "time": 60, "year": "2025", "img": "", "id": "", "mine": null, "avg": null, "plays": 0}, {"name": "Sushi Go Party!", "minP": 2, "maxP": 8, "time": 20, "year": "2016", "img": "", "id": "", "mine": null, "avg": null, "plays": 0}, {"name": "Ticket to Ride", "minP": 2, "maxP": 5, "time": 60, "year": "2004", "img": "", "id": "", "mine": null, "avg": null, "plays": 0}, {"name": "Verdant", "minP": 1, "maxP": 5, "time": 60, "year": "2022", "img": "", "id": "", "mine": null, "avg": null, "plays": 0}, {"name": "Welcome to the Moon", "minP": 1, "maxP": 6, "time": 30, "year": "2021", "img": "", "id": "", "mine": null, "avg": null, "plays": 0}];
+  const $ = id => document.getElementById(id);
+  const LS = {
+    get(k){ try{return localStorage.getItem(k)}catch(e){return null} },
+    set(k,v){ try{localStorage.setItem(k,v)}catch(e){} }
+  };
+  const sleep = ms => new Promise(r=>setTimeout(r,ms));
+  let games = [];
+
+  function setStatus(m,err){ const s=$('status'); s.textContent=m; s.className='status'+(err?' err':''); }
+
+  function csvUrl(u){
+    u = u.trim();
+    if(!u) return '';
+    if(/output=csv|tqx=out:csv/.test(u)) return u;
+    const m = u.match(/spreadsheets\/d\/([a-zA-Z0-9_-]+)/);
+    if(m && !u.includes('/d/e/')){
+      const gid = (u.match(/gid=(\d+)/)||[])[1];
+      return 'https://docs.google.com/spreadsheets/d/'+m[1]+'/gviz/tq?tqx=out:csv'+(gid?'&gid='+gid:'');
+    }
+    return u;
+  }
+
+  function parseCsv(text){
+    const rows=[]; let row=[], cur='', q=false;
+    for(let i=0;i<text.length;i++){
+      const c=text[i];
+      if(q){ if(c=='"'){ if(text[i+1]=='"'){cur+='"';i++} else q=false } else cur+=c; }
+      else if(c=='"') q=true;
+      else if(c==','){ row.push(cur); cur=''; }
+      else if(c=='\n'||c=='\r'){ if(c=='\r'&&text[i+1]=='\n') i++; row.push(cur); cur=''; if(row.length>1||row[0]) rows.push(row); row=[]; }
+      else cur+=c;
+    }
+    if(cur||row.length){ row.push(cur); rows.push(row); }
+    return rows;
+  }
+
+  const ALIAS = {
+    name:['gamename','name','title','game','objectname'],
+    minP:['min players','minplayers','min_players','minimum players'],
+    maxP:['max players','maxplayers','max_players','maximum players'],
+    time:['time','playing time','playingtime','minutes','play time'],
+    year:['year','yearpublished','year published'],
+    mine:['rating','my rating','your rating'],
+    avg:['average','bgg rating','bgg average','avg rating'],
+    plays:['plays','numplays','play count'],
+    img:['image','image url','thumbnail','cover'],
+    id:['bgg id','objectid','id','bgg_id'],
+    own:['own'],
+    type:['itemtype']
+  };
+
+  function toGames(rows){
+    if(rows.length<2) return [];
+    const head = rows[0].map(h=>h.trim().toLowerCase());
+    const col = {};
+    for(const k in ALIAS){ col[k] = head.findIndex(h=>ALIAS[k].includes(h)); }
+    if(col.name<0) col.name = 0;
+    const num = v => { const n=parseFloat(v); return isNaN(n)?null:n; };
+    const get = (r,k) => col[k]>=0 ? (r[col[k]]||'').trim() : '';
+    return rows.slice(1)
+      .filter(r=> get(r,'name'))
+      .filter(r=> col.own<0 || get(r,'own')!=='0')
+      .filter(r=> col.type<0 || !/expansion/i.test(get(r,'type')))
+      .map(r=>({
+        name:get(r,'name'), year:get(r,'year'), img:get(r,'img'), id:get(r,'id'),
+        minP:num(get(r,'minP')), maxP:num(get(r,'maxP')), time:num(get(r,'time')),
+        mine:num(get(r,'mine')), avg:num(get(r,'avg')), plays:num(get(r,'plays'))||0
+      }));
+  }
+
+  function setGames(list,note){
+    games = list;
+    const top = Math.max(8, ...games.map(g=>g.maxP||0));
+    const sel=$('fPlayers'), keep=sel.value;
+    sel.innerHTML='<option value="">Any</option>';
+    for(let i=1;i<=Math.min(top,12);i++) sel.insertAdjacentHTML('beforeend','<option value="'+i+'">'+i+(i===1?' player':' players')+'</option>');
+    sel.value=keep;
+    $('spin').disabled = !games.length;
+    updateMatch();
+    setStatus(games.length+' games'+(note?' · '+note:''));
+  }
+
+  async function load(){
+    const raw = SHEET_URL;
+    try{
+      const res = await fetch(csvUrl(raw), {cache:'no-store'});
+      if(!res.ok) throw new Error('Google returned status '+res.status+'.');
+      const text = await res.text();
+      if(/<html/i.test(text.slice(0,300))) throw new Error('The sheet is not published or shared publicly.');
+      const list = toGames(parseCsv(text));
+      if(!list.length) throw new Error('No games found. Check that row 1 has headers and a name column.');
+      LS.set('sheet_cache', JSON.stringify({at:Date.now(), list}));
+      setGames(list,'live from your sheet');
+    }catch(e){
+      const c = JSON.parse(LS.get('sheet_cache')||'null');
+      if(c && c.list && c.list.length){ setGames(c.list,'saved copy from '+new Date(c.at).toLocaleDateString()+' ('+e.message+')'); $('status').classList.add('err'); }
+      else { setStatus('Could not reach your sheet ('+e.message+') — showing the built-in list.',true); }
+    }
+  }
+
+  function filtered(){
+    const p=parseInt($('fPlayers').value)||0, t=parseInt($('fTime').value)||0;
+    return games.filter(g=>(!p||((g.minP||1)<=p&&(g.maxP||99)>=p))&&(!t||!g.time||g.time<=t));
+  }
+
+  function updateMatch(){
+    const n=filtered().length;
+    $('match').textContent = games.length ? (n+' of '+games.length+' games match your filters') : '';
+    $('spin').disabled = n===0;
+  }
+  ['fPlayers','fTime'].forEach(id=>{ $(id).addEventListener('change',updateMatch); $(id).addEventListener('input',updateMatch); });
+
+  function show(g){
+    $('kicker').textContent='Tonight’s pick';
+    $('title').textContent=g.name+(g.year?' ('+g.year+')':'');
+    const bits=[];
+    if(g.minP) bits.push(['Players', g.maxP&&g.maxP!==g.minP ? g.minP+'–'+g.maxP : g.minP]);
+    if(g.time) bits.push(['Time', g.time+' min']);
+    if(g.mine) bits.push(['Your rating', g.mine.toFixed(1)]);
+    if(g.avg) bits.push(['BGG avg', g.avg.toFixed(1)]);
+    bits.push(['Plays', g.plays]);
+    const st=$('stats'); st.innerHTML='';
+    bits.forEach(([k,v])=>{ const d=document.createElement('div'); d.className='stat'; const s=document.createElement('small'); s.textContent=k; d.appendChild(s); d.appendChild(document.createTextNode(String(v))); st.appendChild(d); });
+    const o=$('open'); o.style.display='';
+    o.href = g.id ? 'https://boardgamegeek.com/boardgame/'+encodeURIComponent(g.id)
+                  : 'https://boardgamegeek.com/geeksearch.php?action=search&objecttype=boardgame&q='+encodeURIComponent(g.name);
+  }
+
+  let busy=false;
+  $('spin').onclick = async ()=>{
+    if(busy) return;
+    const pool=filtered();
+    if(!pool.length){ $('kicker').textContent='No match'; $('title').textContent='Nothing fits those filters.'; $('stats').innerHTML=''; return; }
+    busy=true;
+    $('kicker').textContent='Rolling…'; $('stats').innerHTML=''; $('open').style.display='none';
+    const pick=pool[Math.floor(Math.random()*pool.length)];
+    for(let i=0;i<14;i++){ $('title').textContent=pool[Math.floor(Math.random()*pool.length)].name; await sleep(60+i*14); }
+    show(pick); busy=false;
+  };
+
+  setGames(FALLBACK,'loading latest from your sheet…');
+  load();
+})();
+</script>
+</body>
+</html>
